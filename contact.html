@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta
+      name="description"
+      content="Contact Expat. Roasters for wholesale coffee partnerships."
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/plugins/bootstrap-grid.css" />
+    <link rel="stylesheet" href="css/plugins/fontawesome.min.css" />
+    <link rel="stylesheet" href="css/plugins/swiper.min.css" />
+    <link rel="stylesheet" href="css/style-stylish.css" />
+    <title>Expat. Roasters | Specialty Coffee for Wholesale Partners</title>
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <title>Expat. Roasters | Wholesale Inquiry</title>
+
+    <style>
+      /* --- WIZARD FORM STYLES --- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+        font-family: "Outfit", sans-serif;
+        color: #d2d2d0;
+      }
+      body {
+        background-color: #1a1a1a;
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.7),
+            rgba(0, 0, 0, 0.9)
+          ),
+          url("img/home-4/coffee-beans.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .wizard-logo {
+        position: absolute; /* Position relative to wizard-container */
+        top: 40px; /* Adjust spacing from top */
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10; /* Ensure it's above the form steps */
+      }
+      .wizard-logo img {
+        display: block;
+        height: 50px; /* Adjust logo height */
+        width: auto; /* Maintain aspect ratio */
+        opacity: 0.9; /* Slightly transparent */
+      }
+      /* --- END LOGO STYLES --- */
+      .wizard-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 120px 20px 40px 20px; /* Increased top padding, kept bottom padding */
+        position: relative;
+        opacity: 0; /* Start hidden */
+        transition: opacity 0.5s ease-in-out; /* Fade in */
+      }
+      .wizard-container.visible {
+        opacity: 1;
+      }
+
+      .form-step {
+        display: none;
+        opacity: 0;
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        transition: opacity 0.5s ease-in-out;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .form-step-active {
+        display: block;
+        opacity: 1;
+        position: relative;
+        transform: none;
+        top: auto;
+        left: auto;
+      }
+      .form-step h3 {
+        font-family: "Anton", sans-serif;
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+        font-weight: 100;
+        text-transform: uppercase;
+        color: #d2d2d0;
+        margin-bottom: 40px;
+        line-height: 1.2;
+      }
+      .form-step input[type="text"],
+      .form-step input[type="email"],
+      .form-step input[type="tel"],
+      .form-step select,
+      .form-step textarea {
+        width: 100%;
+        background-color: transparent;
+        border: none;
+        border-bottom: 2px solid rgba(210, 210, 208, 0.6);
+        padding: 15px 10px;
+        margin-bottom: 25px;
+        font-family: "Outfit", sans-serif;
+        font-size: 20px;
+        font-weight: 300;
+        color: #d2d2d0;
+        text-align: center;
+        transition: border-color 0.3s ease;
+        outline: none;
+      }
+      .form-step select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23D2D2D0' class='bi bi-chevron-down' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 10px center;
+        background-size: 16px;
+        cursor: pointer;
+        color: rgba(210, 210, 208, 0.6);
+      }
+      .form-step select:valid {
+        color: #d2d2d0;
+      }
+      .form-step textarea {
+        height: 150px;
+        resize: none;
+        line-height: 1.5;
+        text-align: left;
+        padding: 15px;
+      }
+      .form-step input::placeholder,
+      .form-step textarea::placeholder {
+        color: rgba(210, 210, 208, 0.6);
+        opacity: 1;
+        text-align: center;
+      }
+      .form-step textarea::placeholder {
+        text-align: left;
+      }
+      .form-step input:focus,
+      .form-step select:focus,
+      .form-step textarea:focus {
+        border-color: #73a28a;
+      }
+      .form-navigation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 30px;
+        width: 100%;
+      }
+      .form-navigation.multi-button {
+        justify-content: space-between;
+      }
+      .wizard-preloader {
+        /* Unique class */
+        position: fixed;
+        z-index: 99999999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.5s ease-out 0.2s, visibility 0s linear 0.7s;
+      }
+
+      .wizard-preloader.wizard-preloader--hidden {
+        /* Unique hidden class */
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .wizard-preloader-panel {
+        /* Unique class */
+        position: absolute;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        background-color: #323030; /* Your specified color */
+      }
+
+      .wizard-preloader .panel-left {
+        /* Keep panel-left/right for positioning */
+        left: 0;
+      }
+
+      .wizard-preloader .panel-right {
+        left: 50%;
+      }
+      .wizard-btn {
+        background-color: #73a28a;
+        color: #d2d2d0;
+        border: none;
+        padding: 12px 30px;
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+      }
+      .wizard-btn i {
+        margin-left: 8px;
+      }
+      .wizard-btn.prev-btn {
+        background-color: transparent;
+        border: 2px solid rgba(210, 210, 208, 0.6);
+        color: rgba(210, 210, 208, 0.8);
+      }
+      .wizard-btn.prev-btn i {
+        margin-left: 0;
+        margin-right: 8px;
+      }
+      .wizard-btn:hover {
+        background-color: #5f8a73;
+        transform: translateY(-2px);
+      }
+      .wizard-btn.prev-btn:hover {
+        background-color: rgba(210, 210, 208, 0.1);
+        border-color: #d2d2d0;
+        color: #d2d2d0;
+        transform: translateY(-2px);
+      }
+      .form-progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background-color: rgba(24, 24, 23, 0.5);
+      }
+      .form-progress-bar {
+        height: 100%;
+        width: 0%;
+        background-color: #73a28a;
+        transition: width 0.4s ease-out;
+      }
+      input:invalid,
+      select:invalid {
+      }
+      input.invalid-input,
+      select.invalid-input {
+        border-color: #ff6b6b;
+      }
+      .form-step small {
+        display: block;
+        margin-top: 10px;
+        font-size: 12px;
+        color: rgba(210, 210, 208, 0.7);
+      }
+      .wizard-footer {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12px;
+        color: rgba(210, 210, 208, 0.6);
+        text-align: center;
+        width: 90%;
+      }
+      .wizard-footer a {
+        color: rgba(210, 210, 208, 0.8);
+        text-decoration: underline;
+      }
+      .wizard-footer a:hover {
+        color: #d2d2d0;
+      }
+      /* --- END WIZARD FORM STYLES --- */
+    </style>
+  </head>
+  <body>
+    <div class="wizard-preloader">
+      <div class="wizard-preloader-panel panel-left"></div>
+      <div class="wizard-preloader-panel panel-right"></div>
+    </div>
+    <div class="wizard-container">
+      <div class="wizard-logo">
+        <img src="img/home-4/expat.png" alt="Expat Roasters Logo" />
+      </div>
+      <form
+        id="wholesaleForm"
+        method="POST"
+        action="FORM_SUBMISSION_ENDPOINT"
+        class="expt-wizard-form"
+      >
+        <div class="form-step form-step-active">
+          <h3>What's your name?*</h3>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Type your full name here"
+            required
+          />
+          <div class="form-navigation">
+            <button type="button" class="wizard-btn next-btn">
+              OK <i class="fas fa-check"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-step">
+          <h3>And your email address?*</h3>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="name@example.com"
+            required
+          />
+          <small>We'll use this to get back to you.</small>
+          <div class="form-navigation multi-button">
+            <button type="button" class="wizard-btn prev-btn">
+              <i class="fas fa-arrow-up"></i> Previous
+            </button>
+            <button type="button" class="wizard-btn next-btn">
+              OK <i class="fas fa-check"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-step">
+          <h3>What's the name of your business?*</h3>
+          <input
+            type="text"
+            id="business_name"
+            name="business_name"
+            placeholder="Your Company Pty Ltd"
+            required
+          />
+          <div class="form-navigation multi-button">
+            <button type="button" class="wizard-btn prev-btn">
+              <i class="fas fa-arrow-up"></i> Previous
+            </button>
+            <button type="button" class="wizard-btn next-btn">
+              OK <i class="fas fa-check"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-step">
+          <h3>What type of business is it?*</h3>
+          <select id="business_type" name="business_type" required>
+            <option value="" disabled selected>
+              Select your business type...
+            </option>
+            <option value="cafe">Cafe</option>
+            <option value="restaurant">Restaurant</option>
+            <option value="hotel">Hotel / Resort</option>
+            <option value="retailer">Retailer / Grocer</option>
+            <option value="office">Office</option>
+            <option value="other">Other</option>
+          </select>
+          <div class="form-navigation multi-button">
+            <button type="button" class="wizard-btn prev-btn">
+              <i class="fas fa-arrow-up"></i> Previous
+            </button>
+            <button type="button" class="wizard-btn next-btn">
+              OK <i class="fas fa-check"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-step">
+          <h3>Where is your business located?*</h3>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="City / Region"
+            required
+          />
+          <div class="form-navigation multi-button">
+            <button type="button" class="wizard-btn prev-btn">
+              <i class="fas fa-arrow-up"></i> Previous
+            </button>
+            <button type="button" class="wizard-btn next-btn">
+              OK <i class="fas fa-check"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-step">
+          <h3>Roughly how much coffee do you expect to use per month?*</h3>
+          <select id="estimated_volume" name="estimated_volume" required>
+            <option value="" disabled selected>Choose an estimate...</option>
+            <option value="<10">&lt; 10 kg</option>
+            <option value="10-50">10 - 50 kg</option>
+            <option value="50-100">50 - 100 kg</option>
+            <option value="100+">100+ kg</option>
+            <option value="unsure">Unsure / New Business</option>
+          </select>
+          <small>This helps us recommend the right starting point.</small>
+          <div class="form-navigation multi-button">
+            <button type="button" class="wizard-btn prev-btn">
+              <i class="fas fa-arrow-up"></i> Previous
+            </button>
+            <button type="button" class="wizard-btn next-btn">
+              OK <i class="fas fa-check"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-step">
+          <h3>What's the best phone number to reach you? (Optional)</h3>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Your phone number"
+          />
+          <div class="form-navigation multi-button">
+            <button type="button" class="wizard-btn prev-btn">
+              <i class="fas fa-arrow-up"></i> Previous
+            </button>
+            <button type="button" class="wizard-btn next-btn">Next</button>
+          </div>
+        </div>
+
+        <div class="form-step">
+          <h3>Anything else we should know? (Optional)</h3>
+          <textarea
+            id="notes"
+            name="notes"
+            placeholder="e.g., specific coffee interests, equipment needs, opening date..."
+          ></textarea>
+          <small>The more details, the better we can assist you.</small>
+          <div class="form-navigation multi-button">
+            <button type="button" class="wizard-btn prev-btn">
+              <i class="fas fa-arrow-up"></i> Previous
+            </button>
+            <button type="submit" class="wizard-btn submit-btn">
+              Submit Inquiry <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+
+        <input type="hidden" id="utm_source" name="utm_source" value="" />
+        <input type="hidden" id="utm_medium" name="utm_medium" value="" />
+        <input type="hidden" id="utm_campaign" name="utm_campaign" value="" />
+        <input type="hidden" id="utm_term" name="utm_term" value="" />
+        <input type="hidden" id="utm_content" name="utm_content" value="" />
+        <input type="hidden" id="gclid" name="gclid" value="" />
+      </form>
+
+      <div class="form-progress">
+        <div class="form-progress-bar"></div>
+      </div>
+
+      <div class="wizard-footer">
+        By submitting, you agree to our
+        <a href="terms-conditions.html" target="_blank">Terms and Conditions</a
+        >.
+      </div>
+    </div>
+
+    <script src="js/plugins/swup.min.js"></script>
+    <script src="js/plugins/gsap.min.js"></script>
+    <script src="js/plugins/ScrollSmoother.min.js"></script>
+    <script src="js/plugins/ScrollTrigger.min.js"></script>
+    <script src="js/plugins/ScrollTo.min.js"></script>
+    <script src="js/plugins/swiper.min.js"></script>
+    <script src="js/plugins/parallax.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        "use strict";
+
+        // --- Sliding Preloader Logic (Unique Classes) ---
+        const preloader = document.querySelector(".wizard-preloader");
+        const wizardContainer = document.querySelector(".wizard-container");
+        const leftPanel = document.querySelector(
+          ".wizard-preloader .panel-left"
+        );
+        const rightPanel = document.querySelector(
+          ".wizard-preloader .panel-right"
+        );
+
+        if (preloader && wizardContainer && leftPanel && rightPanel) {
+          gsap
+            .timeline()
+            .to(leftPanel, {
+              duration: 0.8,
+              xPercent: -100,
+              ease: "power2.inOut",
+            })
+            .to(
+              rightPanel,
+              {
+                duration: 0.8,
+                xPercent: 100,
+                ease: "power2.inOut",
+              },
+              "-=0.7"
+            )
+            .add(() => {
+              if (preloader)
+                preloader.classList.add("wizard-preloader--hidden");
+              if (wizardContainer) wizardContainer.classList.add("visible");
+              initializeWizardForm();
+              captureUtmParameters();
+            }, "-=0.3");
+        } else {
+          console.warn(
+            "Wizard preloader elements not found, initializing form immediately."
+          );
+          if (preloader) preloader.classList.add("wizard-preloader--hidden"); // Use unique hidden class
+          if (wizardContainer) wizardContainer.classList.add("visible");
+          initializeWizardForm();
+          captureUtmParameters();
+        }
+
+        function initializeWizardForm() {
+          const wizardForm = document.querySelector(
+            "#wholesaleForm.expt-wizard-form"
+          );
+          if (!wizardForm) {
+            console.error("Wizard form element not found!");
+            return;
+          }
+          const formSteps = wizardForm.querySelectorAll(".form-step");
+          const nextBtns = wizardForm.querySelectorAll(".next-btn");
+          const prevBtns = wizardForm.querySelectorAll(".prev-btn");
+          const progressBar = document.querySelector(".form-progress-bar");
+          let currentStep = 0;
+          if (formSteps.length === 0) return;
+
+          function showStep(stepIndex) {
+            formSteps.forEach((step, index) => {
+              step.classList.remove("form-step-active", "form-step-prev");
+              if (index === stepIndex) {
+                step.classList.add("form-step-active");
+              } else if (index < stepIndex) {
+                step.classList.add("form-step-prev");
+              }
+            });
+            if (progressBar) {
+              const progress = ((stepIndex + 1) / formSteps.length) * 100;
+              progressBar.style.width = `${progress}%`;
+            }
+            const firstInput = formSteps[stepIndex]?.querySelector(
+              "input, select, textarea"
+            );
+            if (firstInput) {
+              setTimeout(() => firstInput.focus(), 150);
+            }
+          }
+          function validateStep(stepIndex) {
+            const currentStepElement = formSteps[stepIndex];
+            if (!currentStepElement) return false;
+            const inputs = currentStepElement.querySelectorAll(
+              "input[required], select[required]"
+            );
+            let isValid = true;
+            inputs.forEach((input) => {
+              input.classList.remove("invalid-input");
+              if (!input.checkValidity()) {
+                isValid = false;
+                input.classList.add("invalid-input");
+              }
+            });
+            return isValid;
+          }
+          nextBtns.forEach((button) => {
+            button.addEventListener("click", () => {
+              if (validateStep(currentStep)) {
+                if (currentStep < formSteps.length - 1) {
+                  currentStep++;
+                  showStep(currentStep);
+                }
+              } else {
+                const firstInvalid =
+                  formSteps[currentStep]?.querySelector(".invalid-input");
+                if (firstInvalid) firstInvalid.focus();
+              }
+            });
+          });
+          prevBtns.forEach((button) => {
+            button.addEventListener("click", () => {
+              if (currentStep > 0) {
+                currentStep--;
+                showStep(currentStep);
+              }
+            });
+          });
+          formSteps.forEach((step, index) => {
+            const inputs = step.querySelectorAll(
+              'input:not([type="tel"]), select'
+            );
+            inputs.forEach((input) => {
+              input.addEventListener("keypress", function (e) {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  const nextButton = step.querySelector(".next-btn");
+                  if (nextButton) {
+                    nextButton.click();
+                  } else {
+                    const submitButton = step.querySelector(
+                      'button[type="submit"]'
+                    );
+                    if (submitButton && validateStep(index)) {
+                      wizardForm.submit();
+                    }
+                  }
+                }
+              });
+            });
+          });
+          showStep(currentStep);
+        }
+
+        // --- UTM Parameter and GCLID Capture (with Local Storage Fallback) ---
+        function captureUtmParameters() {
+          const urlParams = new URLSearchParams(window.location.search);
+          const paramFields = [
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_term",
+            "utm_content",
+            "gclid",
+          ];
+          const form = document.getElementById("wholesaleForm");
+
+          if (!form) {
+            console.error(
+              "captureUtmParameters: Form #wholesaleForm not found!"
+            );
+            return;
+          }
+
+          paramFields.forEach((field) => {
+            const urlValue = urlParams.get(field);
+            const storageValue = localStorage.getItem(field);
+            const inputElement = form.querySelector(`#${field}`);
+
+            if (!inputElement) {
+              console.warn(
+                `captureUtmParameters: Hidden input for #${field} not found.`
+              );
+              return;
+            }
+            if (urlValue) {
+              inputElement.value = urlValue;
+              localStorage.setItem(field, urlValue);
+              console.log(`Set ${field} from URL: ${urlValue}`);
+            } else if (storageValue) {
+              inputElement.value = storageValue;
+              console.log(`Set ${field} from Storage: ${storageValue}`);
+            } else {
+              inputElement.value = "";
+              console.log(`No value found for ${field} in URL or Storage.`);
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
